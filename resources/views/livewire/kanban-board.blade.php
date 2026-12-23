@@ -183,7 +183,7 @@
                                 </button>
 
                                 <div x-cloak x-show="open" x-transition.opacity class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-gray-950/40 p-4 sm:items-center" @click.self="open = false">
-                                    <section role="dialog" aria-modal="true" aria-labelledby="new-task-title-{{ $column->id }}" class="max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl sm:p-7">
+                                    <section role="dialog" aria-modal="true" aria-labelledby="new-task-title-{{ $column->id }}" class="max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-2xl bg-white p-6 shadow-xl sm:p-7 lg:w-[70vw] lg:max-w-6xl">
                                         <div class="mb-6 flex items-start justify-between gap-4">
                                             <div>
                                                 <h2 id="new-task-title-{{ $column->id }}" class="text-lg font-semibold text-gray-900">Add task to {{ $column->name }}</h2>
@@ -192,8 +192,8 @@
                                             <button type="button" @click="open = false" class="rounded-lg p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700" aria-label="Close dialog">×</button>
                                         </div>
 
-                                        <form wire:submit="createTask">
-                                            <div class="mb-5">
+                                        <form wire:submit="createTask" class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                                            <div class="order-1 lg:col-span-8 lg:col-start-1 lg:row-start-1">
                                                 <label for="task-title-{{ $column->id }}" class="form-label">Title</label>
                                                 <input id="task-title-{{ $column->id }}" type="text" wire:model="taskTitle" maxlength="255" required class="form-input" @error('taskTitle') aria-invalid="true" aria-describedby="task-title-error-{{ $column->id }}" @enderror>
                                                 @error('taskTitle')
@@ -201,10 +201,10 @@
                                                 @enderror
                                             </div>
 
-                                            <div class="mb-6">
+                                            <div class="order-2 lg:col-span-8 lg:col-start-1 lg:row-start-2">
                                                 <p class="form-label">Description <span class="font-normal text-gray-400">(optional)</span></p>
                                                 <div
-                                                    x-data="quillRichTextEditor({ placeholder: 'Add task details...', ariaLabel: 'Task description', minHeight: '10rem' })"
+                                                    x-data="quillRichTextEditor({ placeholder: 'Add task details...', ariaLabel: 'Task description', minHeight: '14rem' })"
                                                     x-init="$nextTick(() => initialize())"
                                                     x-on:task-create-opened.window="if (Number($event.detail.columnId) === {{ $column->id }}) clear()"
                                                     x-on:task-created.window="if (Number($event.detail.columnId) === {{ $column->id }}) clear()"
@@ -225,7 +225,7 @@
                                                 x-data="{ labelsDropdownOpen: false, newLabelFormOpen: false }"
                                                 x-on:click.outside="labelsDropdownOpen = false"
                                                 x-on:keydown.escape.window="labelsDropdownOpen = false; newLabelFormOpen = false"
-                                                class="mb-6"
+                                                class="order-3 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:self-start"
                                             >
                                                 <legend class="form-label">Labels <span class="font-normal text-gray-400">(optional)</span></legend>
                                                 <button
@@ -283,7 +283,7 @@
                                                 @enderror
                                             </fieldset>
 
-                                            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                                            <div class="order-4 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end lg:col-span-12">
                                                 <button type="button" @click="open = false" class="button-secondary">Cancel</button>
                                                 <button type="submit" class="button-primary" wire:loading.attr="disabled" wire:target="createTask">
                                                     <span wire:loading.remove wire:target="createTask">Create task</span>
