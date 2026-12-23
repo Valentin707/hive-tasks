@@ -1,4 +1,5 @@
 import Quill from 'quill';
+import { isRichHtml } from './rich-text-editor-utils.js';
 
 const quillEditors = new WeakMap();
 
@@ -71,7 +72,7 @@ const registerQuillRichTextEditor = () => {
                 return normalizedToRange(range);
             };
 
-            if (this.isRichHtml(initialHtml)) {
+            if (isRichHtml(initialHtml)) {
                 // Persisted HTML is sanitized by the Livewire component before it reaches Quill.
                 quill.clipboard.dangerouslyPasteHTML(initialHtml, 'silent');
             } else if (initialText !== '') {
@@ -100,10 +101,6 @@ const registerQuillRichTextEditor = () => {
 
             quill.on('text-change', textChangeHandler);
             quillEditors.set(editor, { quill, textChangeHandler });
-        },
-
-        isRichHtml(content) {
-            return /<(?:p|br|strong|em|u|s|h[1-3]|ol|ul|li|blockquote|pre|code|a)(?:\s|\/?>)/i.test(content);
         },
 
         clear() {

@@ -1,5 +1,6 @@
 import { DragDropManager } from 'drag-drop-manager';
 import './quill-rich-text-editor.js';
+import { isAllowedTheme } from './theme-preference.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const dragDropManagers = new WeakMap();
@@ -140,8 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const themeOptions = [...themeSwitcher.querySelectorAll('button[data-theme-option]')];
         const themeStatus = document.querySelector('[data-theme-status]');
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
-        const allowedThemes = new Set(['light', 'dark', 'hive']);
-
         const applyTheme = (theme) => {
             document.documentElement.dataset.theme = theme;
             document.documentElement.classList.toggle('dark', theme !== 'light');
@@ -152,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const persistTheme = async (theme) => {
-            if (!allowedThemes.has(theme) || theme === document.documentElement.dataset.theme) {
+            if (!isAllowedTheme(theme) || theme === document.documentElement.dataset.theme) {
                 return;
             }
 
