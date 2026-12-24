@@ -58,7 +58,10 @@ jobs:
             exit 1
           fi
 
-          git config --global url."https://Valentin707:${DRAG_DROP_MANAGER_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          echo "Private dependency repository access verified."
+          auth_header=$(printf 'Valentin707:%s' "$DRAG_DROP_MANAGER_TOKEN" | base64 -w 0)
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ${auth_header}"
           npm ci
           npm run build
 
