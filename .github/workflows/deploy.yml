@@ -39,7 +39,12 @@ jobs:
           cache: npm
 
       - name: Build frontend assets
-        run: npm ci && npm run build
+        env:
+          DRAG_DROP_MANAGER_TOKEN: ${{ secrets.DRAG_DROP_MANAGER_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${DRAG_DROP_MANAGER_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          npm ci
+          npm run build
 
       - name: Deploy application
         uses: burnett01/rsync-deployments@7.0.2
