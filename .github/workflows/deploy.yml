@@ -60,6 +60,7 @@ jobs:
 
           echo "Private dependency repository access verified."
           auth_header=$(printf 'Valentin707:%s' "$DRAG_DROP_MANAGER_TOKEN" | base64 -w 0)
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
           git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ${auth_header}"
           npm ci
