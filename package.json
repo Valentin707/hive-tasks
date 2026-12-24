@@ -15,7 +15,7 @@
         "vite": "^8.0.0"
     },
     "dependencies": {
-        "drag-drop-manager": "file:../../fun_coding/drag-and-drop",
+        "drag-drop-manager": "git+https://github.com/Valentin707/drag-drop-manager.git#cb39a4771e6a8169d81b44bc7924d29b0d1aeb96",
         "quill": "^2.0.3"
     },
     "optionalDependencies": {
