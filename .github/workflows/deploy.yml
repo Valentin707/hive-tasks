@@ -42,6 +42,11 @@ jobs:
         env:
           DRAG_DROP_MANAGER_TOKEN: ${{ secrets.DRAG_DROP_MANAGER_TOKEN }}
         run: |
+          if [ -z "$DRAG_DROP_MANAGER_TOKEN" ]; then
+            echo "::error::DRAG_DROP_MANAGER_TOKEN is unavailable to this workflow run"
+            exit 1
+          fi
+
           git config --global url."https://x-access-token:${DRAG_DROP_MANAGER_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
           npm ci
           npm run build
