@@ -426,12 +426,27 @@ html[data-theme='hive'] .quill-rich-text-editor .ql-container.ql-snow {
     border-radius: 0;
 }
 
+html[data-theme='hive'] [data-rich-text-modal] {
+    max-width: min(50rem, calc(100vw - 2rem));
+}
+
+html[data-theme='hive'] [role='dialog'] .quill-rich-text-editor .ql-editor {
+    max-height: 22rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
 html[data-theme='hive'] .ql-editor.quill-content-display a {
     color: #c7a0a6;
 }
 
 html[data-theme='hive'] .ql-editor.quill-content-display {
     line-height: 1.5;
+}
+
+html[data-theme='hive'] section[aria-labelledby='project-description-title'] .ql-editor.quill-content-display,
+html[data-theme='hive'] section[aria-labelledby='project-description-title'] .ql-editor.quill-content-display :is(p, li, ul, ol) {
+    line-height: normal;
 }
 
 html[data-theme='hive'] .ql-editor.quill-content-display > * {

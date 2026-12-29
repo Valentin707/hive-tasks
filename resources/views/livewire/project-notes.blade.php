@@ -140,7 +140,7 @@
         class="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-gray-950/50 p-4 sm:items-center"
         @click.self="createNoteOpen = false; $wire.closeCreateNoteModal()"
     >
-        <section role="dialog" aria-modal="true" aria-labelledby="create-project-note-title" class="max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-xl sm:p-7">
+        <section role="dialog" aria-modal="true" aria-labelledby="create-project-note-title" data-rich-text-modal class="max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-xl sm:p-7">
             <div class="mb-6 flex items-start justify-between gap-4">
                 <div>
                     <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">{{ $project->name }}</p>
